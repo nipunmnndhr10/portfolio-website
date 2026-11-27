@@ -1,0 +1,96 @@
+.about-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  align-items: stretch;
+}
+
+.bento-card {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-radius: clamp(20px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.bento-card:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--glass-bg-hover);
+  transform: translateY(-4px);
+}
+
+.bio-card h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+  margin-bottom: 1.15rem;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.bio-card p {
+  color: var(--text-secondary);
+  font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+
+.bio-card p:last-child {
+  margin-bottom: 0;
+}
+
+.about-photo-card {
+  padding: 0;
+  min-height: 360px;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.about-photo-card:hover .profile-img {
+  transform: scale(1.04);
+}
+
+.photo-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  background: linear-gradient(to top, rgba(12, 14, 20, 0.86) 0%, rgba(12, 14, 20, 0.35) 65%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.photo-overlay .photo-name {
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: #f6f7fb;
+}
+
+.photo-overlay .location {
+  font-size: 0.88rem;
+  color: rgba(235, 238, 248, 0.8);
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .about-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo-card {
+    min-height: 0;
+    height: clamp(280px, 60vw, 400px);
+  }
+}

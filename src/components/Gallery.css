@@ -1,0 +1,106 @@
+.gallery {
+  padding: var(--section-padding);
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.gallery-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  font-style: italic;
+  margin-top: -1.5rem;
+}
+
+/* Modern CSS Column Layout for Masonry-like look */
+.gallery-grid {
+  columns: 3 300px;
+  column-gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.photo-card {
+  display: block;
+  margin-bottom: 1.5rem;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  break-inside: avoid;
+}
+
+.photo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+  background-color: rgba(255, 255, 255, 0.05); /* Placeholder while lazy loading */
+}
+
+.photo-card:hover .photo-img {
+  transform: scale(1.05);
+}
+
+.photo-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  color: #fff;
+}
+
+.photo-card:hover .photo-hover-overlay {
+  opacity: 1;
+}
+
+.ig-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.video-showcase {
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16/9;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.video-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#photoVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  color: #fff;
+}
+
+.video-caption h3 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.video-caption p {
+  color: var(--text-secondary);
+}
