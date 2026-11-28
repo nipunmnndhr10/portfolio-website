@@ -1,5 +1,6 @@
 import { m } from 'framer-motion';
 import './About.css';
+import { BiItalic } from 'react-icons/bi';
 
 const About = () => {
   return (
@@ -23,15 +24,25 @@ const About = () => {
           transition={{ duration: 0.65, delay: 0.08 }}
         >
           <div className="bio-content">
-            <h3>Crafting Digital Experiences</h3>
+            <h3>More Than Just One Thing.</h3>
             <p>
-              I am a Computer Science student specializing in AI, focused on building intelligent systems
-              that solve real-world problems. I have a strong foundation in AI and machine learning, with experience
-              developing AI-driven applications using Python and Flutter.
+              I'm a Computer Science student, photographer, videographer, editor, developer, digital creator, and, above all, a learner.
+
+              Computers and photography have always caught my attention. Even as a kid, I knew these were two things I'd somehow find myself working around. Today, I enjoy exploring both worlds, experimenting with ideas, and getting involved in all sorts of cool stuff.
             </p>
             <p>
-              I also have strong capabilities in creative production, allowing me to build functional software systems
-              while delivering visually engaging digital experiences. I value continuous learning, teamwork, and strong problem-solving.
+              I love working on projects independently, but I also enjoy contributing to different stages of bringing an idea to life. Whether it's brainstorming, developing, designing, capturing, or editing, I like being part of the bigger picture.
+            </p>
+            <p style={{ fontStyle: 'italic' }}>
+              Jack of all trades, master of none, but often better than a master of one.
+            </p>
+            <p>
+              Academically, I'm pursuing a Bachelor's degree in Computer Science, specializing in Artificial Intelligence. I've explored building intelligent systems and AI-driven applications using technologies like Python and Flutter.
+            </p>
+            <p>
+              Beyond code, I enjoy capturing moments and creating engaging visuals through photography and videography.
+
+              At the intersection of technology and creativity, I get to do what I enjoy most: learn, create, experiment, and build things.
             </p>
           </div>
         </m.div>
