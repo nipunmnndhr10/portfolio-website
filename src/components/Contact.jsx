@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   BiCheckCircle,
   BiEnvelope,
@@ -44,12 +44,12 @@ const Contact = () => {
   return (
     <section className="contact page-section" id="contact">
       <div className="container contact-container">
-        <motion.div
+        <m.div
           className="contact-info"
-          initial={{ opacity: 0, x: -24 }}
+          initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.65 }}
         >
           <h2 className="section-title contact-title">Get In Touch</h2>
           <p className="contact-subtitle">
@@ -58,8 +58,10 @@ const Contact = () => {
 
           <div className="contact-methods">
             <div className="method-item">
-              <BiEnvelope className="method-icon" aria-hidden="true" />
-              <div>
+              <div className="method-icon-box" aria-hidden="true">
+                <BiEnvelope className="method-icon" />
+              </div>
+              <div className="method-details">
                 <span>Email</span>
                 <a href="mailto:nipun.manandhar@gmail.com">nipun.manandhar@gmail.com</a>
               </div>
@@ -95,14 +97,14 @@ const Contact = () => {
               </a>
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="contact-form-wrapper glass-panel"
-          initial={{ opacity: 0, x: 24 }}
+          initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.15 }}
+          transition={{ duration: 0.65, delay: 0.12 }}
         >
           <form onSubmit={handleSubmit} className="contact-form">
             <div className="form-group">
@@ -135,7 +137,7 @@ const Contact = () => {
               <textarea
                 name="message"
                 id="message"
-                rows="5"
+                rows="4"
                 placeholder=" "
                 required
                 disabled={status === 'submitting'}
@@ -163,7 +165,7 @@ const Contact = () => {
               </p>
             )}
           </form>
-        </motion.div>
+        </m.div>
       </div>
 
       <footer className="footer container">

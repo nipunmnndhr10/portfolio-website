@@ -1,0 +1,16 @@
+{
+  "protocol": 1,
+  "capabilities": [
+    "status",
+    "read",
+    "transact",
+    "comment",
+    "comment.create",
+    "comment.move",
+    "rename",
+    "recover"
+  ],
+  "session": "4bb370ef-fe12-4bd7-b3a4-8014fc9c248a",
+  "endpoint": "/var/folders/g3/d_n99069459c0jsdgxhz7nrw0000gn/T/tr-da7UZ3/api.sock",
+  "cli": "/Users/nipunmnndhr/.antigravity-ide/extensions/yumizsui.tex-review-0.10.1-universal/bin/tex-review.mjs"
+}

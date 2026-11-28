@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { LazyMotion, domAnimation } from 'framer-motion';
 import Navbar from './components/Navbar';
 import ThemeToggle from './components/ThemeToggle';
 import Hero from './components/Hero';
@@ -37,29 +38,31 @@ function App() {
   };
 
   return (
-    <div className="app-shell">
-      <div className="ambient-backdrop" aria-hidden="true">
-        <div className="ambient-orb ambient-orb-1" />
-        <div className="ambient-orb ambient-orb-2" />
-        <div className="ambient-orb ambient-orb-3" />
+    <LazyMotion features={domAnimation}>
+      <div className="app-shell">
+        <div className="ambient-backdrop" aria-hidden="true">
+          <div className="ambient-orb ambient-orb-1" />
+          <div className="ambient-orb ambient-orb-2" />
+          <div className="ambient-orb ambient-orb-3" />
+        </div>
+
+        <ThemeToggle theme={theme} onToggle={toggleTheme} />
+        <Navbar />
+
+        <main>
+          <Hero />
+          <About />
+          <div className="section-divider" aria-hidden="true" />
+          <Skills />
+          <div className="section-divider" aria-hidden="true" />
+          <Projects />
+          <div className="section-divider" aria-hidden="true" />
+          <Gallery />
+          <div className="section-divider" aria-hidden="true" />
+          <Contact />
+        </main>
       </div>
-
-      <ThemeToggle theme={theme} onToggle={toggleTheme} />
-      <Navbar />
-
-      <main>
-        <Hero />
-        <About />
-        <div className="section-divider" aria-hidden="true" />
-        <Skills />
-        <div className="section-divider" aria-hidden="true" />
-        <Projects />
-        <div className="section-divider" aria-hidden="true" />
-        <Gallery />
-        <div className="section-divider" aria-hidden="true" />
-        <Contact />
-      </main>
-    </div>
+    </LazyMotion>
   );
 }
 

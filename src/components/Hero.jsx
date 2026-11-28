@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import './Hero.css';
 
 const HERO_PHRASES = [
@@ -45,44 +45,41 @@ const Hero = () => {
   return (
     <section className="hero" id="home">
       <div className="hero-bg" aria-hidden="true">
-        <video id="heroVideo" muted playsInline autoPlay loop preload="auto">
+        <video
+          id="heroVideo"
+          poster="/assets/vid/posters/hero-vid.webp"
+          muted
+          playsInline
+          autoPlay
+          loop
+          preload="auto"
+        >
           <source src="/assets/vid/hero-vid.mp4" type="video/mp4" />
         </video>
         <div className="hero-overlay" />
-        <div className="hero-bottom-fade" />
       </div>
 
       <div className="hero-content container">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
+        <m.div
+          initial={{ opacity: 0, y: 36 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="hero-name-container"
         >
           <h1 className="hero-name">Nipun</h1>
           <h1 className="hero-name italic">Manandhar</h1>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.6, duration: 0.9 }}
+          transition={{ delay: 0.55, duration: 0.85 }}
           className="hero-fields"
         >
           <span className="typing-text">{displayedText}</span>
           <span className="cursor" aria-hidden="true">|</span>
-        </motion.div>
+        </m.div>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.9 }}
-        className="scroll-indicator"
-        aria-hidden="true"
-      >
-        <div className="mouse" />
-      </motion.div>
     </section>
   );
 };

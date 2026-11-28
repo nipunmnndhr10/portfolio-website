@@ -1,26 +1,26 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import './About.css';
 
 const About = () => {
   return (
     <section className="about page-section container" id="about">
-      <motion.h2
+      <m.h2
         className="section-title"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
+        transition={{ duration: 0.65 }}
       >
         About Me
-      </motion.h2>
+      </m.h2>
 
       <div className="about-bento">
-        <motion.div
+        <m.div
           className="bento-card bio-card glass-panel"
-          initial={{ opacity: 0, scale: 0.97 }}
+          initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.1 }}
+          transition={{ duration: 0.65, delay: 0.08 }}
         >
           <div className="bio-content">
             <h3>Crafting Digital Experiences</h3>
@@ -34,21 +34,37 @@ const About = () => {
               while delivering visually engaging digital experiences. I value continuous learning, teamwork, and strong problem-solving.
             </p>
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
-          className="bento-card about-photo-card glass-panel"
-          initial={{ opacity: 0, scale: 0.97 }}
+        <m.div
+          className="about-photo-shell"
+          initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          transition={{ duration: 0.65, delay: 0.16 }}
         >
-          <img src="/assets/img/about-prof.jpg" alt="Nipun Manandhar" className="profile-img" />
-          <div className="photo-overlay">
-            <span className="photo-name">Nipun Manandhar</span>
-            <span className="location">Kathmandu, Nepal</span>
+          <img
+            src="/assets/img/about-prof-tint.webp"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="about-photo-tint"
+          />
+          <div className="bento-card about-photo-card glass-panel">
+            <img
+              src="/assets/img/about-prof.webp"
+              alt="Nipun Manandhar"
+              loading="lazy"
+              decoding="async"
+              className="profile-img"
+            />
+            <div className="photo-overlay">
+              <span className="photo-name">Nipun Manandhar</span>
+              <span className="location">Kathmandu, Nepal</span>
+            </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

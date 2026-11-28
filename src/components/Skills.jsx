@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { BiBrain, BiCodeAlt, BiGroup, BiPalette } from 'react-icons/bi';
 import './Skills.css';
 
@@ -32,7 +32,7 @@ const SKILLS_DATA = [
 const Skills = () => {
   return (
     <section className="skills page-section container" id="skills">
-      <motion.h2
+      <m.h2
         className="section-title"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -40,11 +40,11 @@ const Skills = () => {
         transition={{ duration: 0.7 }}
       >
         My Arsenal
-      </motion.h2>
+      </m.h2>
 
       <div className="skills-grid">
         {SKILLS_DATA.map((skill) => (
-          <motion.div
+          <m.div
             key={skill.title}
             className="skill-card glass-panel"
             initial={{ opacity: 0, y: 24 }}
@@ -57,7 +57,7 @@ const Skills = () => {
             </div>
             <h3 className="skill-title">{skill.title}</h3>
             <p className="skill-desc">{skill.desc}</p>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </section>
