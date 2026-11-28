@@ -46,6 +46,9 @@ const Projects = () => {
       >
         Featured Projects
       </m.h2>
+      <p className="projects-mobile-hint" aria-hidden="true">
+        Swipe to explore &rarr;
+      </p>
 
       <div className="projects-grid">
         {PROJECTS_DATA.map((project, index) => (

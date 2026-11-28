@@ -262,6 +262,23 @@ body {
   display: none;
 }
 
+@media (max-width: 768px) {
+  :root,
+  [data-theme='dark'],
+  [data-theme='light'] {
+    --section-pad-y: 2.6rem;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .section-title {
+    font-size: clamp(1.85rem, 7.5vw, 2.3rem);
+    margin-bottom: 1.15rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

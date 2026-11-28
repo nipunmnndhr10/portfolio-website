@@ -110,12 +110,36 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .hero {
+    padding-bottom: 3.5rem;
+  }
+
+  /* Frame Nipun's profile cleanly inside narrow 9:16 portrait phone screens */
+  #heroVideo {
+    object-position: 74% center;
+    transform: scale(1.24);
+    transform-origin: 65% 28%;
+  }
+
+  .hero-name {
+    font-size: clamp(3.2rem, 14.5vw, 4.5rem);
+  }
+
   .hero-name.italic {
-    transform: none;
+    transform: translateX(0.35rem);
+  }
+
+  .hero-fields {
+    margin-top: 0.75rem;
+    padding-inline: 0.5rem;
+    max-width: 100%;
   }
 
   .typing-text {
+    font-size: clamp(0.74rem, 3.3vw, 0.86rem);
     letter-spacing: 0.08em;
+    white-space: normal;
+    text-align: center;
   }
 }

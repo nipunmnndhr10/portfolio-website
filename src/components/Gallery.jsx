@@ -38,7 +38,6 @@ const ARROWS_HIDE_DELAY_MS = 2500;
 
 const getColumnCount = () => {
   if (typeof window === 'undefined') return 3;
-  if (window.innerWidth <= 560) return 1;
   if (window.innerWidth <= 900) return 2;
   return 3;
 };
