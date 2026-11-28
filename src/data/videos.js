@@ -13,6 +13,7 @@ export const GALLERY_VIDEOS = [
     src: '/assets/vid/ayg-rushx.mp4',
     poster: '/assets/vid/posters/ayg-rushx.webp',
     aspectRatio: 1920 / 1080,
+    url: 'https://youtu.be/_4TIKdbDpew?si=-kce8Skr5tJviiI5'
   },
   {
     id: 'sneaker-laundry',
@@ -21,14 +22,16 @@ export const GALLERY_VIDEOS = [
     src: '/assets/vid/gurkha-portf.mp4',
     poster: '/assets/vid/posters/gurkha-portf.webp',
     aspectRatio: 1920 / 1080,
+    url: 'https://www.instagram.com/p/DfzXV3Mx1jq/'
   },
   {
     id: 'day-out',
-    title: 'Day Out',
-    subtitle: 'A Work for myself',
+    title: 'The Real Huri Batas',
+    subtitle: 'Day Out',
     src: '/assets/vid/manichud-portf.mp4',
     poster: '/assets/vid/posters/manichud-portf.webp',
     aspectRatio: 1920 / 1080,
+    url: 'https://youtu.be/oAJAnQqz2Ss?si=iGiGf88pENjMHyfS'
   },
   {
     id: 'urja-aaideu',

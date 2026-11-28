@@ -251,19 +251,15 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Custom Scrollbar */
+/* Hide scrollbars across all browsers while keeping smooth scrolling */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
 ::-webkit-scrollbar {
-  width: 7px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-color);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover);
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

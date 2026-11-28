@@ -26,15 +26,36 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    try {
-      window.localStorage.setItem('theme', theme);
-    } catch {
-      // Ignore storage write errors in restricted browsing contexts
-    }
   }, [theme]);
 
+  /* Live-sync whenever the user switches their OS (macOS/Windows/iOS/Android) appearance */
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const handleSystemThemeChange = (event) => {
+      const nextTheme = event.matches ? 'dark' : 'light';
+      setTheme(nextTheme);
+      try {
+        window.localStorage.removeItem('theme');
+      } catch {
+        // Ignore storage errors
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleSystemThemeChange);
+    return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
+  }, []);
+
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage.setItem('theme', next);
+      } catch {
+        // Ignore storage write errors in restricted browsing contexts
+      }
+      return next;
+    });
   };
 
   return (

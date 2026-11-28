@@ -12,19 +12,53 @@ import {
 import './Contact.css';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mqenavre';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const Contact = () => {
   const [status, setStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const clearFeedback = () => {
+    if (status !== 'idle' && status !== 'submitting') {
+      setStatus('idle');
+      setErrorMessage('');
+    }
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+
+    if (!name) {
+      setStatus('error');
+      setErrorMessage('Please enter your name.');
+      return;
+    }
+
+    if (!email || !EMAIL_REGEX.test(email)) {
+      setStatus('error');
+      setErrorMessage('Please enter a valid email address (e.g., name@example.com).');
+      return;
+    }
+
+    if (!message) {
+      setStatus('error');
+      setErrorMessage('Please enter a message before sending.');
+      return;
+    }
+
     setStatus('submitting');
+    setErrorMessage('');
 
     try {
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
-        body: new FormData(form),
+        body: formData,
         headers: {
           Accept: 'application/json',
         },
@@ -33,11 +67,32 @@ const Contact = () => {
       if (response.ok) {
         form.reset();
         setStatus('success');
-      } else {
-        setStatus('error');
+        return;
       }
+
+      const data = await response.json().catch(() => null);
+      const serverErrors = Array.isArray(data?.errors)
+        ? data.errors
+            .map((err) => {
+              if (err.field) {
+                const fieldLabel = err.field.charAt(0).toUpperCase() + err.field.slice(1);
+                return `${fieldLabel}: ${err.message}`;
+              }
+              return err.message;
+            })
+            .filter(Boolean)
+            .join(' • ')
+        : '';
+
+      setStatus('error');
+      setErrorMessage(
+        serverErrors || 'Submission was rejected. Please check your details and try again.'
+      );
     } catch {
       setStatus('error');
+      setErrorMessage(
+        'Network error — check your connection (or ad-blocker) or email me directly.'
+      );
     }
   };
 
@@ -106,7 +161,7 @@ const Contact = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.65, delay: 0.12 }}
         >
-          <form onSubmit={handleSubmit} className="contact-form">
+          <form onSubmit={handleSubmit} noValidate className="contact-form">
             <div className="form-group">
               <input
                 type="text"
@@ -114,6 +169,7 @@ const Contact = () => {
                 id="name"
                 placeholder=" "
                 required
+                onChange={clearFeedback}
                 disabled={status === 'submitting'}
               />
               <label htmlFor="name">Your Name</label>
@@ -127,6 +183,7 @@ const Contact = () => {
                 id="email"
                 placeholder=" "
                 required
+                onChange={clearFeedback}
                 disabled={status === 'submitting'}
               />
               <label htmlFor="email">Your Email</label>
@@ -140,6 +197,7 @@ const Contact = () => {
                 rows="4"
                 placeholder=" "
                 required
+                onChange={clearFeedback}
                 disabled={status === 'submitting'}
               />
               <label htmlFor="message">Your Message</label>
@@ -161,7 +219,7 @@ const Contact = () => {
             {status === 'error' && (
               <p className="form-feedback error" role="alert">
                 <BiErrorCircle aria-hidden="true" />
-                <span>Couldn&apos;t send right now. Please email me directly instead.</span>
+                <span>{errorMessage}</span>
               </p>
             )}
           </form>
