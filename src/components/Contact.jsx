@@ -1,12 +1,15 @@
-import { useState } from 'react';
-import { m } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, m } from 'framer-motion';
 import {
+  BiCamera,
   BiCheckCircle,
+  BiCodeAlt,
   BiEnvelope,
   BiErrorCircle,
   BiLogoGithub,
   BiLogoInstagram,
   BiLogoLinkedin,
+  BiMoviePlay,
   BiSend,
 } from 'react-icons/bi';
 import './Contact.css';
@@ -14,9 +17,43 @@ import './Contact.css';
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mqenavre';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const FREELANCE_SERVICES = [
+  {
+    id: 'photo-video',
+    icon: <BiCamera />,
+    title: 'Photography & Videography',
+    desc: 'Event coverage, brand shoots, creative visuals and video production.',
+  },
+  {
+    id: 'web-dev',
+    icon: <BiCodeAlt />,
+    title: 'Website Development',
+    desc: 'Personal portfolios, business websites and custom web experiences.',
+  },
+  {
+    id: 'editing',
+    icon: <BiMoviePlay />,
+    title: 'Photo & Video Editing',
+    desc: 'Photo retouching, video editing and post-production.',
+  },
+];
+
+const SERVICE_SLIDE_MS = 3200;
+
 const Contact = () => {
   const [status, setStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [serviceIndex, setServiceIndex] = useState(0);
+  const [isServicePaused, setIsServicePaused] = useState(false);
+
+  useEffect(() => {
+    if (isServicePaused) return undefined;
+    const timer = window.setInterval(() => {
+      setServiceIndex((prev) => (prev + 1) % FREELANCE_SERVICES.length);
+    }, SERVICE_SLIDE_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isServicePaused]);
 
   const clearFeedback = () => {
     if (status !== 'idle' && status !== 'submitting') {
@@ -73,15 +110,15 @@ const Contact = () => {
       const data = await response.json().catch(() => null);
       const serverErrors = Array.isArray(data?.errors)
         ? data.errors
-            .map((err) => {
-              if (err.field) {
-                const fieldLabel = err.field.charAt(0).toUpperCase() + err.field.slice(1);
-                return `${fieldLabel}: ${err.message}`;
-              }
-              return err.message;
-            })
-            .filter(Boolean)
-            .join(' • ')
+          .map((err) => {
+            if (err.field) {
+              const fieldLabel = err.field.charAt(0).toUpperCase() + err.field.slice(1);
+              return `${fieldLabel}: ${err.message}`;
+            }
+            return err.message;
+          })
+          .filter(Boolean)
+          .join(' • ')
         : '';
 
       setStatus('error');
@@ -95,6 +132,8 @@ const Contact = () => {
       );
     }
   };
+
+  const activeService = FREELANCE_SERVICES[serviceIndex];
 
   return (
     <section className="contact page-section" id="contact">
@@ -111,20 +150,40 @@ const Contact = () => {
             Have a project in mind? Want to collaborate? Or just want to say hello? I&apos;d love to hear from you.
           </p>
 
-          <div className="contact-methods">
-            <div className="method-item">
-              <div className="method-icon-box" aria-hidden="true">
-                <BiEnvelope className="method-icon" />
-              </div>
-              <div className="method-details">
-                <span>Email</span>
-                <a href="mailto:nipun.manandhar@gmail.com">nipun.manandhar@gmail.com</a>
-              </div>
+          {/* Freelance services vertical slideshow */}
+          <div
+            className="freelance-services"
+            onMouseEnter={() => setIsServicePaused(true)}
+            onMouseLeave={() => setIsServicePaused(false)}
+          >
+            {/* <h3 className="freelance-heading">Available for freelance projects</h3> */}
+            <span className="freelance-kicker">HERE&apos;S WHAT I OFFER</span>
+
+            <div className="service-ticker-viewport" aria-live="polite">
+              <AnimatePresence mode="wait" initial={false}>
+                <m.div
+                  key={activeService.id}
+                  className="service-slide"
+                  initial={{ y: 26, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -26, opacity: 0 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="service-slide-title">
+                    <span className="service-slide-icon" aria-hidden="true">
+                      {activeService.icon}
+                    </span>
+                    <h4>{activeService.title}</h4>
+                  </div>
+                  <p className="service-slide-desc">{activeService.desc}</p>
+                </m.div>
+              </AnimatePresence>
             </div>
           </div>
 
+          {/* Connect with me + Email below */}
           <div className="contact-socials">
-            <p>Connect with me</p>
+            <p className="connect-label">Connect with me</p>
             <div className="social-links">
               <a
                 href="https://www.linkedin.com/in/nipun-manandhar-06a4a7226/"
@@ -150,6 +209,16 @@ const Contact = () => {
               >
                 <BiLogoGithub />
               </a>
+            </div>
+
+            <div className="method-item">
+              <div className="method-icon-box" aria-hidden="true">
+                <BiEnvelope className="method-icon" />
+              </div>
+              <div className="method-details">
+                <span>Email</span>
+                <a href="mailto:nipun.manandhar@gmail.com">nipun.manandhar@gmail.com</a>
+              </div>
             </div>
           </div>
         </m.div>
